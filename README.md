@@ -1,6 +1,6 @@
 # Hotel Booking API
 
-[![CI](https://github.com/22moatya/hotel-booking-api/actions/workflows/ci.yml/badge.svg)](https://github.com/22moatya/hotel-booking-api/actions/workflows/ci.yml)
+[![CI](https://github.com/22moatya/Agatha/actions/workflows/ci.yml/badge.svg)](https://github.com/22moatya/Agatha/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)](https://nodejs.org)
 [![Express](https://img.shields.io/badge/express-5-000000?logo=express&logoColor=white)](https://expressjs.com)
@@ -74,8 +74,8 @@ sequenceDiagram
 **Requirements**: Node.js 20 or newer and a MongoDB database (local or Atlas).
 
 ```bash
-git clone https://github.com/22moatya/hotel-booking-api.git
-cd hotel-booking-api
+git clone https://github.com/22moatya/Agatha.git
+cd Agatha
 npm install
 cp .env.example .env        # on Windows: copy .env.example .env
 ```
