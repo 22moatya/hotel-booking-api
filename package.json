@@ -1,5 +1,5 @@
 {
-  "name": "Agatha hotel-booking-api",
+  "name": "hotel-booking-api",
   "version": "1.0.0",
   "description": "REST API for hotel booking with room availability, card deposits (Kashier), reviews and an admin dashboard",
   "private": true,
@@ -9,15 +9,15 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/22moatya/hotel-booking-api.git"
+    "url": "git+https://github.com/22moatya/Agatha.git"
   },
-  "bugs": { "url": "https://github.com/22moatya/hotel-booking-api/issues" },
-  "homepage": "https://github.com/22moatya/hotel-booking-api#readme",
+  "bugs": { "url": "https://github.com/22moatya/Agatha/issues" },
+  "homepage": "https://github.com/22moatya/Agatha#readme",
   "engines": { "node": ">=20" },
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "create-admin": "node src/scripts/createAdmin.js",
+    "create-admin": "node scripts/createAdmin.js",
     "seed": "node src/scripts/seed.js",
     "check": "node scripts/check.js",
     "lint": "eslint src scripts"
