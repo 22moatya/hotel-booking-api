@@ -8,8 +8,6 @@
 
 A production-minded REST API for a hotel website. Guests search rooms by date, book with a **card deposit paid online** (Kashier), and pay the remainder at the hotel. Staff and admins get a dashboard for arrivals, revenue and occupancy.
 
-<!-- Add a screenshot of the Swagger UI here: ![Swagger UI](docs/images/swagger.png) -->
-
 ## Features
 
 - **Authentication**: JWT with roles (`guest`, `staff`, `admin`), password reset by email, and password changes that invalidate older sessions
@@ -20,11 +18,10 @@ A production-minded REST API for a hotel website. Guests search rooms by date, b
 - **Reviews**: only after a completed stay, one per booking, with automatic rating averages
 - **Transactional emails**: booking confirmation, cancellation, expiry and password reset
 - **Admin dashboard**: overview, today's arrivals and departures, revenue, occupancy, and user management
-- **API documentation**: OpenAPI 3 spec with Swagger UI
 
 ## Tech stack
 
-Node.js, Express 5, MongoDB with Mongoose, JWT, bcrypt, Kashier (payments), Cloudinary (images), Nodemailer, Helmet, express-rate-limit, Multer, Swagger UI.
+Node.js, Express 5, MongoDB with Mongoose, JWT, bcrypt, Kashier (payments), Cloudinary (images), Nodemailer, Helmet, express-rate-limit, Multer.
 
 ## Architecture
 
@@ -34,16 +31,13 @@ src/
 ├── controllers/   # request handlers
 ├── middlewares/   # auth, roles, rate limiting, sanitizing, uploads, errors
 ├── models/        # Mongoose schemas
-├── routes/        # route definitions (and /api/docs)
+├── routes/        # route definitions
 ├── services/      # Kashier, Cloudinary, payments, notifications
 ├── jobs/          # background jobs (expire unpaid bookings)
-├── scripts/       # create-admin, seed
+├── scripts/       # create-admin
 ├── utils/         # helpers
 ├── app.js         # Express app
 └── server.js      # entry point with graceful shutdown
-docs/
-├── openapi.yaml        # full API description
-└── FRONTEND_GUIDE.md   # integration guide for the frontend
 ```
 
 ## Booking and payment flow
@@ -83,12 +77,11 @@ cp .env.example .env        # on Windows: copy .env.example .env
 Fill in `.env` (at least `MONGO_URI` and `JWT_SECRET`), then:
 
 ```bash
-npm run seed                # optional: sample rooms and amenities
 npm run create-admin -- "Admin Name" admin@example.com "StrongPassword"
 npm run dev
 ```
 
-The API is served at `http://localhost:3000/api/v1`, and the interactive docs at `http://localhost:3000/api/docs`.
+The API is served at `http://localhost:3000/api/v1`.
 
 > In development, leave `SMTP_HOST` empty and emails are printed in the terminal instead of being sent.
 
@@ -106,7 +99,6 @@ See [`.env.example`](.env.example) for the full annotated list.
 | `FRONTEND_URL` | production | Where guests land after payment and password reset |
 | `CORS_ORIGINS` | no | Comma separated allowed browser origins |
 | `TRUST_PROXY` | no | Number of reverse proxies in front of the server |
-| `ENABLE_DOCS` | no | Serve Swagger UI at `/api/docs` |
 | `DEPOSIT_PERCENT` | no | Deposit percentage of the booking total |
 | `BOOKING_HOLD_MINUTES` | no | Minutes an unpaid booking holds the room |
 | `KASHIER_*` | production | Merchant ID, Payment API key and secret key |
@@ -122,14 +114,32 @@ See [`.env.example`](.env.example) for the full annotated list.
 | `npm start` | Start in production |
 | `npm run check` | Verify that every module loads and the config is valid |
 | `npm run lint` | Run ESLint |
-| `npm run seed` | Insert sample data (development only) |
 | `npm run create-admin` | Create or promote an admin user |
 
-## API documentation
+## API overview
 
-- **Swagger UI**: `/api/docs` (enabled in development, set `ENABLE_DOCS=true` elsewhere)
-- **OpenAPI spec**: [`docs/openapi.yaml`](docs/openapi.yaml), also served at `/api/docs/openapi.json`
-- **Frontend guide**: [`docs/FRONTEND_GUIDE.md`](docs/FRONTEND_GUIDE.md)
+All routes are under `/api/v1`. `Public` needs no token, `Logged in` needs a JWT, and `Staff` or `Admin` need that role.
+
+| Module | Routes | Access |
+|---|---|---|
+| Auth `/auth` | `POST /register`, `POST /login`, `POST /forgot-password`, `POST /reset-password` | Public (rate limited) |
+| | `GET /me`, `PATCH /change-password` | Logged in |
+| Rooms `/rooms` | `GET /` (filter, sort, paginate), `GET /:id` | Public |
+| | `POST /`, `PATCH /:id`, `DELETE /:id`, image routes under `/:id/images` | Admin |
+| Amenities `/amenities` | `GET /` | Public |
+| | `POST /`, `PATCH /:id`, `DELETE /:id` | Admin |
+| Bookings `/bookings` | `GET /availability` | Public |
+| | `POST /`, `GET /my`, `GET /:id`, `PATCH /:id/cancel` | Logged in |
+| | `GET /`, `PATCH /:id/status` | Staff, Admin |
+| Payments `/payments` | `GET /kashier/return`, `POST /kashier/webhook` | Kashier callbacks (signature verified) |
+| | `POST /checkout`, `GET /booking/:bookingId` | Logged in |
+| | `GET /` | Staff, Admin |
+| | `PATCH /:id/mark-refunded` | Admin |
+| Reviews `/reviews` | `GET /room/:roomId` | Public |
+| | `POST /`, `GET /my`, `PATCH /:id`, `DELETE /:id` | Logged in |
+| Admin `/admin` | `GET /overview`, `GET /today` | Staff, Admin |
+| | `GET /revenue`, `GET /occupancy`, `GET /users`, `PATCH /users/:id` | Admin |
+| Health | `GET /health` | Public |
 
 ## Security
 
