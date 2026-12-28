@@ -4,21 +4,32 @@
   "description": "REST API for hotel booking with room availability, card deposits (Kashier), reviews and an admin dashboard",
   "private": true,
   "main": "src/server.js",
-  "keywords": ["nodejs", "express", "mongodb", "rest-api", "hotel-booking", "jwt", "kashier"],
+  "keywords": [
+    "nodejs",
+    "express",
+    "mongodb",
+    "rest-api",
+    "hotel-booking",
+    "jwt",
+    "kashier"
+  ],
   "author": "Mostafa Attia",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/22moatya/Agatha.git"
   },
-  "bugs": { "url": "https://github.com/22moatya/Agatha/issues" },
+  "bugs": {
+    "url": "https://github.com/22moatya/Agatha/issues"
+  },
   "homepage": "https://github.com/22moatya/Agatha#readme",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "create-admin": "node src/scripts/createAdmin.js",
-    "seed": "node src/scripts/seed.js",
     "check": "node scripts/check.js",
     "lint": "eslint src scripts"
   },
@@ -42,5 +53,10 @@
     "eslint": "^10.17.0",
     "globals": "^17.15.0",
     "nodemon": "^3.1.14"
+  },
+  "overrides": {
+    "nodemon": {
+      "minimatch": "^11.0.13"
+    }
   }
 }
