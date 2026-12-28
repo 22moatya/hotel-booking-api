@@ -17,12 +17,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/22moatya/Agatha.git"
+    "url": "git+https://github.com/22moatya/hotel-booking-api.git"
   },
   "bugs": {
-    "url": "https://github.com/22moatya/Agatha/issues"
+    "url": "https://github.com/22moatya/hotel-booking-api/issues"
   },
-  "homepage": "https://github.com/22moatya/Agatha#readme",
+  "homepage": "https://github.com/22moatya/hotel-booking-api#readme",
   "engines": {
     "node": ">=20"
   },
